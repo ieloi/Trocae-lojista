@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useColorScheme } from 'react-native';
 import { TelaSobre } from './src/telas/Sobre';
 import { TelaSplash } from './src/telas/Splash';
 import { tema } from './src/tema/tema';
 
 export default function App() {
   const [splashExibida, setSplashExibida] = useState(true);
+  const colorScheme = useColorScheme();
 
   useEffect(() => {
     // 2.5s simulando o carregamento dos escopos vitais do app
@@ -20,7 +21,10 @@ export default function App() {
   return (
     <View style={estilos.container}>
       {splashExibida ? <TelaSplash /> : <TelaSobre />}
-      <StatusBar style="auto" />
+      <StatusBar 
+        style={colorScheme === 'dark' ? 'light' : 'dark'} 
+        backgroundColor={colorScheme === 'dark' ? tema.cores.textoPrimario : tema.cores.fundoCamadaAlta} 
+      />
     </View>
   );
 }
