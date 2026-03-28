@@ -1,11 +1,24 @@
+import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
-import { TelaInicio } from './src/telas/Inicio';
+import { TelaSobre } from './src/telas/Sobre';
+import { TelaSplash } from './src/telas/Splash';
 
 export default function App() {
+  const [splashExibida, setSplashExibida] = useState(true);
+
+  useEffect(() => {
+    // 2.5s simulando o carregamento dos escopos vitais do app
+    const timer = setTimeout(() => {
+      setSplashExibida(false);
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <View style={estilos.container}>
-      <TelaInicio />
+      {splashExibida ? <TelaSplash /> : <TelaSobre />}
       <StatusBar style="auto" />
     </View>
   );
@@ -14,8 +27,6 @@ export default function App() {
 const estilos = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#fff8ef', // creme default avoid blink
   },
 });
