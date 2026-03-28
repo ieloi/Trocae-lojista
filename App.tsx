@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 import { TelaSobre } from './src/telas/Sobre';
 import { TelaSplash } from './src/telas/Splash';
+import { tema } from './src/tema/tema';
 
 export default function App() {
   const [splashExibida, setSplashExibida] = useState(true);
@@ -27,6 +28,6 @@ export default function App() {
 const estilos = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff8ef', // creme default avoid blink
+    backgroundColor: tema.cores.fundo, // creme default avoid blink
   },
 });

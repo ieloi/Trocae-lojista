@@ -1,16 +1,17 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { tema } from '../tema/tema';
 
 interface ItemConfiguracaoProps {
   icone: keyof typeof MaterialIcons.glyphMap;
   titulo: string;
-  onPress?: () => void;
   corIcone?: string;
   corTexto?: string;
+  onPress?: () => void;
 }
 
-export function ItemConfiguracao({ icone, titulo, onPress, corIcone = '#204e2b', corTexto = '#201b0c' }: ItemConfiguracaoProps) {
+export function ItemConfiguracao({ icone, titulo, corIcone = tema.cores.primaria, corTexto = tema.cores.textoPrimario, onPress }: ItemConfiguracaoProps) {
   return (
     <TouchableOpacity 
       style={estilos.container} 
@@ -18,12 +19,12 @@ export function ItemConfiguracao({ icone, titulo, onPress, corIcone = '#204e2b',
       activeOpacity={0.7}
     >
       <View style={estilos.ladoEsquerdo}>
-        <View style={[estilos.fundoIcone, { backgroundColor: `${corIcone}15` }]}>
-          <MaterialIcons name={icone} size={24} color={corIcone} />
+        <View style={estilos.fundoIcone}>
+          <MaterialIcons name={icone as any} size={tema.tamanho.iconeMedio} color={corIcone} />
         </View>
         <Text style={[estilos.titulo, { color: corTexto }]}>{titulo}</Text>
       </View>
-      <MaterialIcons name="chevron-right" size={24} color="#C4C4C6" />
+      <MaterialIcons name="chevron-right" size={tema.tamanho.iconeMedio} color={tema.cores.textoSecundario} />
     </TouchableOpacity>
   );
 }
@@ -39,17 +40,17 @@ const estilos = StyleSheet.create({
   ladoEsquerdo: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16, // do HTML flex gap-4
+    gap: tema.espacamento.padrao, // do HTML flex gap-4
     flex: 1, // Permite que o laço esquerdo flexibilize
-    paddingRight: 16, // Espaço entre texto e chevron
+    paddingRight: tema.espacamento.padrao, // Espaço entre texto e chevron
   },
   fundoIcone: {
-    width: 40,
-    height: 40,
-    borderRadius: 20, // arredondado igual circulo
+    width: tema.tamanho.iconeGrande,
+    height: tema.tamanho.iconeGrande,
+    borderRadius: tema.tamanho.iconeGrande / 2, // arredondado igual circulo
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fdf3da', // surface_container_low
+    backgroundColor: tema.cores.fundoCamadaBaixa, // surface_container_low
   },
   titulo: {
     fontSize: 16, // ajustado para font-medium que e em geral 16px no react native

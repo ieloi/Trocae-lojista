@@ -5,6 +5,7 @@ import { SecaoCard } from '../../componentes/SecaoCard';
 import { ItemConfiguracao } from '../../componentes/ItemConfiguracao';
 import { MenuInferior } from '../../componentes/MenuInferior';
 import appConfig from '../../../app.json';
+import { tema } from '../../tema/tema';
 
 const brandLogo = require('../../../assets/logo.png');
 
@@ -99,11 +100,11 @@ export function TelaSobre() {
 const estilos = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#fff8ef',
+    backgroundColor: tema.cores.fundo,
   },
   headerBar: {
     height: 64,
-    backgroundColor: '#f2e8cf', // Tom de navigation extraido do HTML
+    backgroundColor: tema.cores.fundoCamadaAlta, // Tom de navigation extraido do HTML
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 4,
@@ -116,7 +117,7 @@ const estilos = StyleSheet.create({
   headerTitulo: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#386641',
+    color: tema.cores.primariaContainer,
   },
   scrollContainer: {
     paddingHorizontal: 24,
@@ -149,12 +150,12 @@ const estilos = StyleSheet.create({
     height: 128,
     borderRadius: 64,
     borderWidth: 4,
-    borderColor: '#ffffff',
+    borderColor: tema.cores.fundoCard,
   },
   heroTitulo: {
     fontSize: 36,
     fontWeight: '800',
-    color: '#386641', // primary-container
+    color: tema.cores.primariaContainer, // primary-container
     letterSpacing: -1,
   },
   heroSubtitulo: {
@@ -240,7 +241,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 16,
   },
   txtBtnDanger: {
-    color: '#bc4749',
+    color: tema.cores.erro,
     fontSize: 16,
     fontWeight: '700',
   },
