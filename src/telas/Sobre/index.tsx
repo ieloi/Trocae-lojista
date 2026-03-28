@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, SafeAreaView, TouchableOpacity, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
+import { ContainerTela } from '../../componentes/ContainerTela';
 import { MaterialIcons } from '@expo/vector-icons';
 import { SecaoCard } from '../../componentes/SecaoCard';
 import { ItemConfiguracao } from '../../componentes/ItemConfiguracao';
-import { MenuInferior } from '../../componentes/MenuInferior';
 import appConfig from '../../../app.json';
 import { tema } from '../../tema/tema';
 
@@ -11,8 +11,7 @@ const brandLogo = require('../../../assets/logo.png');
 
 export function TelaSobre() {
   return (
-    <SafeAreaView style={estilos.safeArea}>
-      
+    <ContainerTela>
       {/* Top Navigation Shell */}
       <View style={estilos.headerBar}>
         <Text style={estilos.headerTitulo}>Sobre</Text>
@@ -90,18 +89,11 @@ export function TelaSobre() {
         </View>
 
       </ScrollView>
-
-      {/* Menu Inferior Fixo */}
-      <MenuInferior />
-    </SafeAreaView>
+    </ContainerTela>
   );
 }
 
 const estilos = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: tema.cores.fundo,
-  },
   headerBar: {
     height: 64,
     backgroundColor: tema.cores.fundoCamadaAlta, // Tom de navigation extraido do HTML
@@ -122,7 +114,7 @@ const estilos = StyleSheet.create({
   scrollContainer: {
     paddingHorizontal: 24,
     paddingTop: 40, // Espaço pós-header
-    paddingBottom: 100, // Espaço para nav bar inferior se houver
+    paddingBottom: 140, // Recuo de escape garantido para a aba visual do footer
   },
   heroSection: {
     alignItems: 'center',

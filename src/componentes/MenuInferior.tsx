@@ -1,34 +1,60 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { tema } from '../tema/tema';
 
-export function MenuInferior() {
+export function MenuInferior({ state, descriptors, navigation }: BottomTabBarProps) {
+  // Mapa de ícones correspondentes às rotas
+  const getIcon = (routeName: string): keyof typeof MaterialIcons.glyphMap => {
+    switch (routeName) {
+      case 'Inicio': return 'home';
+      case 'Trocas': return 'swap-horiz';
+      case 'Perfil': return 'storefront';
+      case 'Sobre': return 'info';
+      default: return 'help-outline';
+    }
+  };
+
   return (
     <View style={estilos.container}>
-      {/* Botão Início */}
-      <TouchableOpacity style={estilos.botaoInativo} activeOpacity={0.7}>
-        <MaterialIcons name="home" size={tema.tamanho.iconeMedio} color={tema.cores.textoPrimario} style={estilos.iconeInativo} />
-        <Text style={estilos.textoInativo}>Início</Text>
-      </TouchableOpacity>
+      {state.routes.map((route, index) => {
+        const { options } = descriptors[route.key];
+        const label = route.name;
 
-      {/* Botão Trocas */}
-      <TouchableOpacity style={estilos.botaoInativo} activeOpacity={0.7}>
-        <MaterialIcons name="swap-horiz" size={tema.tamanho.iconeMedio} color={tema.cores.textoPrimario} style={estilos.iconeInativo} />
-        <Text style={estilos.textoInativo}>Trocas</Text>
-      </TouchableOpacity>
+        const isFocused = state.index === index;
 
-      {/* Botão Perfil */}
-      <TouchableOpacity style={estilos.botaoInativo} activeOpacity={0.7}>
-        <MaterialIcons name="storefront" size={tema.tamanho.iconeMedio} color={tema.cores.textoPrimario} style={estilos.iconeInativo} />
-        <Text style={estilos.textoInativo}>Perfil</Text>
-      </TouchableOpacity>
+        const onPress = () => {
+          const event = navigation.emit({
+            type: 'tabPress',
+            target: route.key,
+            canPreventDefault: true,
+          });
 
-      {/* Botão Sobre (Selecionado) */}
-      <TouchableOpacity style={estilos.botaoAtivo} activeOpacity={0.9}>
-        <MaterialIcons name="info" size={tema.tamanho.iconeMedio} color={tema.cores.textoBranco} />
-        <Text style={estilos.textoAtivo}>Sobre</Text>
-      </TouchableOpacity>
+          if (!isFocused && !event.defaultPrevented) {
+            navigation.navigate(route.name);
+          }
+        };
+
+        const iconeName = getIcon(route.name);
+
+        return (
+          <TouchableOpacity
+            key={route.key}
+            style={isFocused ? estilos.botaoAtivo : estilos.botaoInativo}
+            activeOpacity={isFocused ? 0.9 : 0.7}
+            onPress={onPress}
+          >
+            <MaterialIcons 
+              name={iconeName} 
+              size={tema.tamanho.iconeMedio} 
+              color={isFocused ? tema.cores.textoBranco : tema.cores.textoPrimario} 
+              style={!isFocused ? estilos.iconeInativo : undefined} 
+            />
+            <Text style={isFocused ? estilos.textoAtivo : estilos.textoInativo}>{label}</Text>
+          </TouchableOpacity>
+        );
+      })}
     </View>
   );
 }
@@ -44,7 +70,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: tema.cores.fundoNavegacao, // Simula backdrop blur
     paddingTop: 12,
-    paddingBottom: 24, // Para lidar de forma segura com o safe area em iPhones
+    paddingBottom: 16, // Espaço seguro reduzido
     borderTopLeftRadius: tema.borderRadius.lg,
     borderTopRightRadius: tema.borderRadius.lg,
     ...tema.sombras.flutuante,
@@ -53,10 +79,11 @@ const estilos = StyleSheet.create({
   botaoInativo: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
   },
   iconeInativo: {
-    opacity: 0.6,
+    opacity: 0.8,
   },
   textoInativo: {
     fontSize: 12,

@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Image, Animated } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import appConfig from '../../../app.json';
 import { tema } from '../../tema/tema';
+import { RootStackParamList } from '../../navegacao/tipos';
 
 const logoImg = require('../../../assets/logo.png');
 
 export function TelaSplash() {
   const [pulseAnim] = useState(new Animated.Value(1));
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   useEffect(() => {
     Animated.loop(
@@ -23,6 +27,13 @@ export function TelaSplash() {
         }),
       ])
     ).start();
+
+    // Dispara a navegação limpa para a aba principal apos finalizar animação
+    const timer = setTimeout(() => {
+      navigation.replace('MainTabs');
+    }, 2500);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (
